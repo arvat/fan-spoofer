@@ -1,12 +1,17 @@
 # Dell OptiPlex 5080 Fan Tachometer Spoof (RP2040-Zero)
 
+## Main Issue
+
+On the Dell OptiPlex 5080, the BIOS provides no toggle or setting to disable fan-speed monitoring for a secondary/rear fan. When the second fan is disconnected, unplugged, or replaced with a non-reporting/modified setup, the motherboard reads 0 RPM on the tachometer sense line, triggers a Rear Fan Failure POST error, and halts or blocks normal boot until addressed.
+
+Because the firmware check cannot be turned off in BIOS, emulating a steady ~60 Hz open-collector pulse (~1,800 RPM at 2 pulses/rev) on the sense pin satisfies the POST check without needing the physical fan's tachometer signal.
+
 Spoof the **Rear Fan Failure** POST error on a **Dell OptiPlex 5080** using a **Waveshare RP2040-Zero** and a **BC337-25** NPN transistor configured as an open-drain tachometer emulator (~60 Hz / ~1,800 RPM at 2 pulses per revolution).
 
 ## Installed Hardware
 
 ![Installed RP2040-Zero tachometer spoof board inside Dell OptiPlex 5080 chassis](IMG_1452.jpg)
-
-> Note: Commit your uploaded chassis photo as `IMG_1452.jpg` in the repository root (or update the path above to match your `assets/` or `docs/` folder). The larger TO-220/ST-marked part strapped to the perfboard in this build is an unrelated/spare component on the board—do not wire it into the tachometer spoof circuit.
+![Diagram tachometer spoof board inside Dell OptiPlex 5080 chassis](diagram.jpeg)
 
 ## Bill of Materials
 
