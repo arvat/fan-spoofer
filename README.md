@@ -86,3 +86,7 @@ void loop() {
 
 * Verify ~60 Hz on the collector/sense output before connecting to the motherboard.
 * Provided as-is; double-check thermal airflow inside your OptiPlex 5080 before disabling or replacing physical fans.
+
+## License
+
+[MIT](LICENSE). You may use, change and share this project, also in commercial work, if you keep the copyright notice. There is no warranty.
